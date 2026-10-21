@@ -2,4 +2,6 @@
     <string name="app_name">MyApp005ObjednavkaV2</string>
     <!-- %1$,d = cena s oddělovačem tisíců podle jazyka (např. 150 000) -->
     <string name="price_label">Celková cena: %1$,d Kč</string>
+    <string name="summary_knife">Vybraný nůž: %1$s</string>
+    <string name="summary_extras">Příplatková výbava:\n%1$s</string>
 </resources>

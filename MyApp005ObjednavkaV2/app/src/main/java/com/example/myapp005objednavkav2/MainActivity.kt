@@ -1,5 +1,6 @@
 package com.example.myapp005objednavkav2
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -49,6 +50,17 @@ class MainActivity : AppCompatActivity() {
 
         // výchozí cena hned po spuštění
         updatePrice()
+
+        // Odeslání objednávky – výběr a cena se předají přes Intent na obrazovku rekapitulace
+        binding.btnOrder.setOnClickListener {
+            val intent = Intent(this, SummaryActivity::class.java)
+            intent.putExtra("KNIFE", selectedKnife().text.toString())
+            intent.putExtra("STATTRAK", binding.cbStatTrak.isChecked)
+            intent.putExtra("NAME_TAG", binding.cbNameTag.isChecked)
+            intent.putExtra("FACTORY_NEW", binding.cbFactoryNew.isChecked)
+            intent.putExtra("PRICE", calculatePrice())
+            startActivity(intent)
+        }
     }
 
     // který nůž je vybraný (RadioGroup vrací id zaškrtnutého RadioButtonu, rbKnife1 je výchozí)
