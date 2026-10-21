@@ -8,6 +8,7 @@ Repozitář k předmětu **Programování mobilních aplikací** (TUL, 2026/2027
 | [`MyApp001aDiceThrowXML/`](MyApp001aDiceThrowXML) | **Hoď kostkou** – XML + Kotlin, přístup k prvkům přes `findViewById` ([úkol 003](https://github.com/zizanek/github-tz-pma-2026/issues/3)) |
 | [`MyApp001bDiceThrowCOMPOSE/`](MyApp001bDiceThrowCOMPOSE) | **Hoď kostkou** – Jetpack Compose, rozhraní definované v Kotlinu ([úkol 003](https://github.com/zizanek/github-tz-pma-2026/issues/3)) |
 | [`MyApp004Objednavka/`](MyApp004Objednavka) | **Objednávka nože** – LinearLayout, View Binding, lokalizace EN/CS/DE, výpočet ceny ([úkol 004](https://github.com/zizanek/github-tz-pma-2026/issues/4)) |
+| [`MyApp005ObjednavkaV2/`](MyApp005ObjednavkaV2) | **Objednávka nože V2** – ConstraintLayout, dvě aktivity, předání dat přes Intent, ScrollView ([úkol 005](https://github.com/zizanek/github-tz-pma-2026/issues/5)) |
 
 ---
 
@@ -116,3 +117,36 @@ Ověřeno změnou jazyka aplikace v emulátoru (snímky výše).
   na `RadioGroup` i všech `CheckBox`ech).
 - Celková cena je i v **souhrnu** a v **Toastu** po odeslání objednávky.
 - Formát `%,d` odděluje tisíce podle jazyka: `69 000 Kč` / `69,000 CZK` / `69.000 CZK`.
+
+---
+
+## Úkol 005 – Objednávka V2
+
+Navazuje na úkol 004 (stejné téma – nože z CS2), ale je to nový projekt se dvěma obrazovkami.
+Postup a commity: issue [#5](https://github.com/tomaslansky/github-tl-pma-2026/issues/5).
+
+| Výběr a kalkulace | Rekapitulace | Konec rekapitulace |
+|:---:|:---:|:---:|
+| <img src="MyApp005ObjednavkaV2/screenshots/objednavka.png" width="240" alt="Hlavní obrazovka"> | <img src="MyApp005ObjednavkaV2/screenshots/rekapitulace.png" width="240" alt="Rekapitulace"> | <img src="MyApp005ObjednavkaV2/screenshots/rekapitulace_konec.png" width="240" alt="Konec rekapitulace s tlačítkem Zpět"> |
+
+- **MainActivity** – `ConstraintLayout`, `RadioGroup` pro výběr nože a `CheckBox`y pro příplatkovou výbavu.
+  Cena se přepočítá při každé změně (lambda v `setOnCheckedChangeListener`).
+  **Objednat** pošle výběr a cenu přes `Intent` (`putExtra`) do `SummaryActivity`.
+- **SummaryActivity** – `ScrollView` (`fillViewport="true"`) s vnitřním `ConstraintLayout`em.
+  Data z Intentu (`getStringExtra`, `getBooleanExtra`) složí do přehledu, pod ním jsou dlouhé
+  obchodní podmínky (kvůli scrollování) a tlačítko **Zpět k úpravě** (`finish()`) ukotvené dole.
+  Po návratu zůstane výběr na první obrazovce zachovaný.
+- K prvkům se přistupuje jen přes **ViewBinding**, žádné `findViewById`.
+
+### Návazný úkol – jak objednávky trvale ukládat
+
+| Možnost | K čemu se hodí |
+|---|---|
+| `SharedPreferences` / DataStore | jednoduché hodnoty klíč–hodnota (třeba poslední objednávka), na seznam objednávek se moc nehodí |
+| soubor (např. JSON) v interním úložišti | malý seznam, když nejsou potřeba žádné dotazy |
+| SQLite (`SQLiteOpenHelper`) | tabulka objednávek, SQL se píše ručně |
+| **Room** | doporučuje ho Google – vrstva nad SQLite (`@Entity`, `@Dao`, `@Database`), SQL dotazy se kontrolují už při překladu |
+| Firebase Firestore / vlastní server | když objednávky musí vidět i obchod nebo se mají synchronizovat mezi zařízeními |
+
+Pro tuhle aplikaci by asi nejvíc dávalo smysl **Room**: tabulka `orders` (nůž, výbava, cena, datum),
+po stisku **Objednat** by se objednávka uložila a šla by zobrazit historie objednávek.
