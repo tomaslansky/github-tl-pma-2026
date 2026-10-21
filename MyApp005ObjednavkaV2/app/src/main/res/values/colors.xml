@@ -2,4 +2,7 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <!-- hlavní barva aplikace (tlačítka, zaškrtnuté RadioButtony a CheckBoxy);
+         Material Light Blue 800 – ladí se světle modrou #81D4FA na rekapitulaci -->
+    <color name="my_light_primary">#FF0277BD</color>
 </resources>

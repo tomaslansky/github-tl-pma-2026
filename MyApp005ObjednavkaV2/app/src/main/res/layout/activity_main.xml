@@ -8,12 +8,132 @@
     tools:context=".MainActivity">
 
     <TextView
+        android:id="@+id/tvHeaderTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Hello World!"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:layout_marginTop="32dp"
+        android:text="Objednávka nože"
+        android:textSize="28sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvOrderTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:text="Jaký nůž si chcete objednat?"
+        android:textSize="20sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvHeaderTitle" />
+
+    <!-- Nadřazená skupina: vycentrovaná na šířku pod nadpisem,
+         RadioButtony uvnitř už žádné vazby nepotřebují -->
+    <RadioGroup
+        android:id="@+id/rgKnives"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvOrderTitle">
+
+        <RadioButton
+            android:id="@+id/rbKnife1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:checked="true"
+            android:text="Butterfly" />
+
+        <RadioButton
+            android:id="@+id/rbKnife2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Karambit" />
+
+        <RadioButton
+            android:id="@+id/rbKnife3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Skeleton" />
+
+    </RadioGroup>
+
+    <!-- Příplatková výbava – CheckBoxy navázané přímo v ConstraintLayoutu,
+         každý pod předchozím a zarovnaný k levému okraji -->
+    <CheckBox
+        android:id="@+id/cbStatTrak"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:layout_marginTop="32dp"
+        android:text="StatTrak™"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/rgKnives" />
+
+    <CheckBox
+        android:id="@+id/cbNameTag"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:layout_marginTop="8dp"
+        android:text="Name Tag"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/cbStatTrak" />
+
+    <CheckBox
+        android:id="@+id/cbFactoryNew"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:layout_marginTop="8dp"
+        android:text="Factory New"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/cbNameTag" />
+
+    <!-- Celková cena – vpravo, na výšku přes všechny CheckBoxy (od horního k dolnímu);
+         přepočítává se v MainActivity při každé změně výběru -->
+    <TextView
+        android:id="@+id/tvPrice"
+        android:layout_width="123dp"
+        android:layout_height="0dp"
+        android:layout_marginEnd="32dp"
+        android:gravity="center"
+        android:text="Celková cena: 0 Kč"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@+id/cbFactoryNew"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/cbStatTrak" />
+
+    <!-- Odeslání objednávky na obrazovku rekapitulace (SummaryActivity) -->
+    <Button
+        android:id="@+id/btnOrder"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="Objednat"
+        android:textSize="20sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvPrice" />
+
+    <!-- Obrázek vybraného nože – mění se podle RadioButtonu (MainActivity) -->
+    <ImageView
+        android:id="@+id/ivKnife"
+        android:layout_width="0dp"
+        android:layout_height="200dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="24dp"
+        android:layout_marginEnd="16dp"
+        android:contentDescription="Obrázek vybraného nože"
+        android:scaleType="fitCenter"
+        android:src="@drawable/img_knife_butterfly"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btnOrder" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
