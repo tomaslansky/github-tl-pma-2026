@@ -16,6 +16,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:adjustViewBounds="true"
+            android:maxHeight="240dp"
             android:contentDescription="Obrázek nože"
             tools:src="@drawable/img_knife_butterfly" />
 
