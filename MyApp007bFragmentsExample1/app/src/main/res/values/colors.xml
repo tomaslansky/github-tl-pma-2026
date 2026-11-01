@@ -2,4 +2,6 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <!-- hlavní barva aplikace (tlačítka, cena v detailu), stejná jako v #5 -->
+    <color name="my_light_primary">#FF0277BD</color>
 </resources>

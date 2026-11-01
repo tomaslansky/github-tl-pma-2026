@@ -1,3 +1,5 @@
 <resources>
-    <string name="app_name">MyApp007bFragmentsExample1</string>
+    <string name="app_name">Katalog nožů</string>
+    <!-- %1$,d = cena s oddělovačem tisíců (např. 65 000) -->
+    <string name="price_label">Cena: %1$,d Kč</string>
 </resources>
