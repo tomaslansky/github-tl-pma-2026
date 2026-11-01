@@ -9,6 +9,8 @@ Repozitář k předmětu **Programování mobilních aplikací** (TUL, 2026/2027
 | [`MyApp001bDiceThrowCOMPOSE/`](MyApp001bDiceThrowCOMPOSE) | **Hoď kostkou** – Jetpack Compose, rozhraní definované v Kotlinu ([úkol 003](https://github.com/zizanek/github-tz-pma-2026/issues/3)) |
 | [`MyApp004Objednavka/`](MyApp004Objednavka) | **Objednávka nože** – LinearLayout, View Binding, lokalizace EN/CS/DE, výpočet ceny ([úkol 004](https://github.com/zizanek/github-tz-pma-2026/issues/4)) |
 | [`MyApp005ObjednavkaV2/`](MyApp005ObjednavkaV2) | **Objednávka nože V2** – ConstraintLayout, dvě aktivity, předání dat přes Intent, ScrollView ([úkol 005](https://github.com/zizanek/github-tz-pma-2026/issues/5)) |
+| [`MyApp007aFragments/`](MyApp007aFragments) | **Fragmenty** – dvě tlačítka přepínají dva prázdné fragmenty ([úkol 007](https://github.com/zizanek/github-tz-pma-2026/issues/7)) |
+| [`MyApp007bFragmentsExample1/`](MyApp007bFragmentsExample1) | **Katalog nožů CS2** – jedna aktivita, tři fragmenty (seznam, detail, info), předání dat přes `Bundle` ([úkol 007](https://github.com/zizanek/github-tz-pma-2026/issues/7)) |
 
 ---
 
@@ -150,3 +152,36 @@ Postup a commity: issue [#5](https://github.com/tomaslansky/github-tl-pma-2026/i
 
 Pro tuhle aplikaci by asi nejvíc dávalo smysl **Room**: tabulka `orders` (nůž, výbava, cena, datum),
 po stisku **Objednat** by se objednávka uložila a šla by zobrazit historie objednávek.
+
+---
+
+## Úkol 007 – Fragmenty
+
+Postup a commity: issue [#7](https://github.com/tomaslansky/github-tl-pma-2026/issues/7).
+
+### MyApp007aFragments
+
+Podle [wiki 007](https://github.com/zizanek/github-tz-pma-2026/wiki/007-%E2%80%90-Fragmenty) – nahoře dvě tlačítka,
+pod nimi `FragmentContainerView`. Každé tlačítko přes `supportFragmentManager.beginTransaction().replace(...)`
+vloží do kontejneru jiný fragment (`FragmentA` / `FragmentB`, rozlišené barvou pozadí).
+
+| Fragment A | Fragment B |
+|:---:|:---:|
+| <img src="MyApp007aFragments/screenshots/fragment_a.png" width="240" alt="Fragment A"> | <img src="MyApp007aFragments/screenshots/fragment_b.png" width="240" alt="Fragment B"> |
+
+### MyApp007bFragmentsExample1 – Katalog nožů CS2
+
+Vlastní nápad, navazuje na téma z úkolů 004 a 005 (nože z CS2, skin Fade).
+Jedna `MainActivity` a v ní se střídají tři fragmenty, menu dole (**Nože** / **Info**) je pořád vidět.
+
+| Seznam | Detail | Info |
+|:---:|:---:|:---:|
+| <img src="MyApp007bFragmentsExample1/screenshots/seznam.png" width="240" alt="Seznam nožů"> | <img src="MyApp007bFragmentsExample1/screenshots/detail.png" width="240" alt="Detail nože"> | <img src="MyApp007bFragmentsExample1/screenshots/info.png" width="240" alt="Informace"> |
+
+- **KnivesFragment** – `ListView` s noži a cenami (`ArrayAdapter`). Kliknutí zavolá `showDetail(position)` v aktivitě.
+- **DetailFragment** – obrázek, název, cena a popis nože. Pozici nože dostane v `arguments` (`Bundle`),
+  takže se vybraný nůž zachová i po otočení displeje.
+- **InfoFragment** – pár vět o skinu Fade a o aplikaci.
+- Detail se otevírá s `addToBackStack(null)` – systémové **Zpět** i tlačítko **Zpět na seznam**
+  (`popBackStack()`) vrátí seznam. Přepnutí z menu historii vymaže, aby se Zpět nevracelo do starého detailu.
+- Ve fragmentech je ViewBinding (`_binding` se v `onDestroyView` nuluje).
