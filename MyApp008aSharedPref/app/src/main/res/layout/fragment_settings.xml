@@ -20,6 +20,8 @@
 
         <Button android:id="@+id/btnSave" android:layout_height="wrap_content" android:layout_width="match_parent" android:text="Uložit (Stará metoda)"/>
 
+        <!-- Trvale točící se kolečko - při zablokování hlavního vlákna se zastaví -->
+        <ProgressBar android:id="@+id/progressBar" android:layout_gravity="center" android:layout_height="wrap_content" android:layout_marginTop="32dp" android:layout_width="wrap_content"/>
 
     </LinearLayout>
 
