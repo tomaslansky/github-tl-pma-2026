@@ -11,6 +11,8 @@ Repozitář k předmětu **Programování mobilních aplikací** (TUL, 2026/2027
 | [`MyApp005ObjednavkaV2/`](MyApp005ObjednavkaV2) | **Objednávka nože V2** – ConstraintLayout, dvě aktivity, předání dat přes Intent, ScrollView ([úkol 005](https://github.com/zizanek/github-tz-pma-2026/issues/5)) |
 | [`MyApp007aFragments/`](MyApp007aFragments) | **Fragmenty** – dvě tlačítka přepínají dva prázdné fragmenty ([úkol 007](https://github.com/zizanek/github-tz-pma-2026/issues/7)) |
 | [`MyApp007bFragmentsExample1/`](MyApp007bFragmentsExample1) | **Katalog nožů CS2** – jedna aktivita, tři fragmenty (seznam, detail, info), předání dat přes `Bundle` ([úkol 007](https://github.com/zizanek/github-tz-pma-2026/issues/7)) |
+| [`MyApp008aSharedPref/`](MyApp008aSharedPref) | **Hráčský profil** – ukládání přes SharedPreferences, blokující `Thread.sleep` a Toast ([úkol 008](https://github.com/zizanek/github-tz-pma-2026/issues/8)) |
+| [`MyApp008bDataStore/`](MyApp008bDataStore) | **Hráčský profil** – ukládání přes DataStore v coroutine, `delay` a Snackbar ([úkol 008](https://github.com/zizanek/github-tz-pma-2026/issues/8)) |
 
 ---
 
@@ -185,3 +187,26 @@ Jedna `MainActivity` a v ní se střídají tři fragmenty, menu dole (**Nože**
 - Detail se otevírá s `addToBackStack(null)` – systémové **Zpět** i tlačítko **Zpět na seznam**
   (`popBackStack()`) vrátí seznam. Přepnutí z menu historii vymaže, aby se Zpět nevracelo do starého detailu.
 - Ve fragmentech je ViewBinding (`_binding` se v `onDestroyView` nuluje).
+
+---
+
+## Úkol 008 – Ukládání dat (SharedPreferences vs. DataStore)
+
+Postup a commity: issue [#8](https://github.com/tomaslansky/github-tl-pma-2026/issues/8).
+
+Obě aplikace mají stejné UI: jedna `MainActivity`, nahoře tlačítka **Dashboard** / **Nastavení**
+a pod nimi se střídají dva fragmenty. Dashboard vypíše uloženou přezdívku a Hardcore režim,
+v Nastavení je formulář (přezdívka, přepínač), tlačítko Uložit a načítací kolečko.
+
+- **MyApp008aSharedPref** – data se ukládají přes `SharedPreferences` a `commit()` přímo na hlavním vlákně,
+  před tím `Thread.sleep(5000)` jako simulace pomalé práce. Aplikace na tu dobu úplně zamrzne, pak se ukáže **Toast**.
+- **MyApp008bDataStore** – ukládání je v `viewLifecycleOwner.lifecycleScope.launch`, místo `Thread.sleep`
+  je `delay(3000)` a zápis přes `dataStore.edit { }`. Kolečko se točí a po uložení se ukáže **Snackbar** s tlačítkem **Zpět**.
+
+**Navazující úkol:** pod kolečkem je tlačítko **Klikni** s počítadlem, které s ukládáním nijak nesouvisí.
+Ve verzi A během ukládání na kliknutí nereaguje (kliky se zpracují až po skončení `Thread.sleep`),
+ve verzi B počítadlo jde nahoru hned, i když se ukládá.
+
+| A – SharedPreferences (3 kliky, počítadlo stojí) | B – DataStore (5 kliků během ukládání) |
+|:---:|:---:|
+| <img src="MyApp008aSharedPref/screenshots/zaseknuti.png" width="240" alt="Zaseknutá aplikace"> | <img src="MyApp008bDataStore/screenshots/ukladani.png" width="240" alt="Počítadlo běží během ukládání"> |
