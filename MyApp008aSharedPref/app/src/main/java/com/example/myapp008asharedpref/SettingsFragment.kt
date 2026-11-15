@@ -47,7 +47,7 @@ class SettingsFragment : Fragment() {
             editor.putBoolean("HARDCORE", currentHardcore)
 
             // Uspání vlákna
-            Thread.sleep(5000)
+            Thread.sleep(3000)
 
             // Skutečný synchronní zápis
             editor.commit()

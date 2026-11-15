@@ -199,7 +199,7 @@ a pod nimi se střídají dva fragmenty. Dashboard vypíše uloženou přezdívk
 v Nastavení je formulář (přezdívka, přepínač), tlačítko Uložit a načítací kolečko.
 
 - **MyApp008aSharedPref** – data se ukládají přes `SharedPreferences` a `commit()` přímo na hlavním vlákně,
-  před tím `Thread.sleep(5000)` jako simulace pomalé práce. Aplikace na tu dobu úplně zamrzne, pak se ukáže **Toast**.
+  před tím `Thread.sleep(3000)` jako simulace pomalé práce. Aplikace na tu dobu úplně zamrzne, pak se ukáže **Toast**.
 - **MyApp008bDataStore** – ukládání je v `viewLifecycleOwner.lifecycleScope.launch`, místo `Thread.sleep`
   je `delay(3000)` a zápis přes `dataStore.edit { }`. Kolečko se točí a po uložení se ukáže **Snackbar** s tlačítkem **Zpět**.
 
