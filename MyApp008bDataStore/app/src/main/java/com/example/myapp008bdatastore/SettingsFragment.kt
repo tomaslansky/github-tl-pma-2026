@@ -21,14 +21,15 @@ import kotlinx.coroutines.launch
 // 1. Vytvoření instance DataStore na úrovni souboru (tzv. top-level)
 val Context.dataStore by preferencesDataStore(name = "gamer_profile")
 
+// 2. Definice klíčů (DataStore je na rozdíl od SharedPreferences typově bezpečný)
+// jsou mimo třídu, aby je mohl použít i DashboardFragment
+val NICKNAME_KEY = stringPreferencesKey("NICKNAME")
+val HARDCORE_KEY = booleanPreferencesKey("HARDCORE")
+
 class SettingsFragment : Fragment() {
 
     private var _binding: FragmentSettingsBinding? = null
     private val binding get() = _binding!!
-
-    // 2. Definice klíčů (DataStore je na rozdíl od SharedPreferences typově bezpečný)
-    private val NICKNAME_KEY = stringPreferencesKey("NICKNAME")
-    private val HARDCORE_KEY = booleanPreferencesKey("HARDCORE")
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
