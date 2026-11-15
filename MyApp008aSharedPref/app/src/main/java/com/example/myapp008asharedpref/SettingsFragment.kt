@@ -55,6 +55,13 @@ class SettingsFragment : Fragment() {
             // Zobrazení Toast notifikace (jednoduchá bublina, na kterou nejde kliknout)
             Toast.makeText(requireContext(), "Uloženo pomocí Shared Preferences principu", Toast.LENGTH_SHORT).show()
         }
+
+        // Navazující úkol: počítadlo kliknutí, které s ukládáním nesouvisí
+        var counter = 0
+        binding.btnCounter.setOnClickListener {
+            counter++
+            binding.tvCounter.text = "Počet kliknutí: $counter"
+        }
     }
 
     override fun onDestroyView() {

@@ -22,6 +22,11 @@
         <!-- Načítací kolečko je defaultně neviditelné -->
         <ProgressBar android:id="@+id/progressBar" android:visibility="invisible" android:layout_gravity="center" android:layout_height="wrap_content" android:layout_marginTop="32dp" android:layout_width="wrap_content"/>
 
+        <!-- Navazující úkol: prvek, který s ukládáním nijak nesouvisí -->
+        <TextView android:id="@+id/tvCounter" android:layout_height="wrap_content" android:layout_marginTop="32dp" android:layout_width="wrap_content" android:layout_gravity="center" android:text="Počet kliknutí: 0" android:textSize="18sp"/>
+
+        <Button android:id="@+id/btnCounter" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:layout_width="match_parent" android:text="Klikni"/>
+
     </LinearLayout>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

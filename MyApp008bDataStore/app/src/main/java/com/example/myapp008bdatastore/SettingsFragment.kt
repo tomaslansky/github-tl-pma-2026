@@ -82,6 +82,13 @@ class SettingsFragment : Fragment() {
                     .show()
             }
         }
+
+        // Navazující úkol: počítadlo kliknutí, které s ukládáním nesouvisí
+        var counter = 0
+        binding.btnCounter.setOnClickListener {
+            counter++
+            binding.tvCounter.text = "Počet kliknutí: $counter"
+        }
     }
 
     override fun onDestroyView() {
