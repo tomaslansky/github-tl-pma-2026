@@ -69,9 +69,9 @@ class MainActivity : AppCompatActivity() {
             onDeleteClick = { note ->
                 // 15.1: před smazáním se zeptáme (dialog běží na hlavním vlákně)
                 AlertDialog.Builder(this)
-                    .setMessage("Opravdu chcete smazat tuto poznámku?")
-                    .setPositiveButton("ANO") { _, _ -> deleteNote(note) }
-                    .setNegativeButton("NE", null)
+                    .setMessage(R.string.delete_confirm)
+                    .setPositiveButton(R.string.yes) { _, _ -> deleteNote(note) }
+                    .setNegativeButton(R.string.no, null)
                     .show()
             }
         )
@@ -100,14 +100,15 @@ class MainActivity : AppCompatActivity() {
         val tagFilter = MutableStateFlow("")
 
         // Spinner s kategoriemi: první položka = všechny kategorie
-        val categoryItems = listOf("Všechny kategorie") + NOTE_CATEGORIES
+        val categoryItems = listOf(getString(R.string.filter_all_categories)) +
+                resources.getStringArray(R.array.note_categories)
         binding.spinnerFilterCategory.adapter = createSpinnerAdapter(categoryItems)
         binding.spinnerFilterCategory.onItemSelected { position ->
             categoryFilter.value = if (position == 0) "" else NOTE_CATEGORIES[position - 1]
         }
 
         // Spinner se štítky: seznam se plní z DB (štítky, které jsou u poznámek použité)
-        val tagItems = mutableListOf("Všechny štítky")
+        val tagItems = mutableListOf(getString(R.string.filter_all_tags))
         val tagAdapter = createSpinnerAdapter(tagItems)
         binding.spinnerFilterTag.adapter = tagAdapter
         binding.spinnerFilterTag.onItemSelected { position ->

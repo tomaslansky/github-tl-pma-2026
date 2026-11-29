@@ -6,7 +6,8 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-// Kategorie pro Spinner (přidání i editace poznámky)
+// Kategorie pro Spinner (přidání i editace poznámky) – tyto hodnoty se ukládají do DB.
+// Přeložené popisky jsou v res/values*/strings.xml (pole note_categories, stejné pořadí).
 val NOTE_CATEGORIES = listOf("General", "Škola", "Práce", "Osobní")
 
 // Datum vytvoření ve tvaru 19.11.2026 11:30

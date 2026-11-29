@@ -42,10 +42,11 @@ class AddNoteActivity : AppCompatActivity() {
         val noteDao = db.noteDao()
 
         // ---------- Kategorie (Spinner) ----------
+        // zobrazí se přeložené popisky, uloží se hodnota z NOTE_CATEGORIES na stejné pozici
         val adapter = ArrayAdapter(
             this,
             android.R.layout.simple_spinner_item,
-            NOTE_CATEGORIES
+            resources.getStringArray(R.array.note_categories)
         )
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
 
@@ -53,17 +54,17 @@ class AddNoteActivity : AppCompatActivity() {
 
         // ---------- Datum vytvoření ----------
         val now = System.currentTimeMillis()
-        binding.textCreatedAtInfo.text = "Vytvořeno: ${formatDate(now)}"
+        binding.textCreatedAtInfo.text = getString(R.string.created_at, formatDate(now))
 
         // ---------- Uložení poznámky ----------
         binding.btnSaveNote.setOnClickListener {
             val title = binding.editTextTitle.text.toString()
             val content = binding.editTextContent.text.toString()
-            val category = binding.spinnerCategory.selectedItem.toString()
+            val category = NOTE_CATEGORIES[binding.spinnerCategory.selectedItemPosition]
             val tag = binding.editTextTag.text.toString().trim()
 
             if (title.isEmpty() || content.isEmpty()) {
-                Toast.makeText(this, "Vyplň název i obsah", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, R.string.fill_title_content, Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 

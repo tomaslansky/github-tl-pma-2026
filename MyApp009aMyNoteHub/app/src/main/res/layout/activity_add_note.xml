@@ -17,7 +17,7 @@
             android:id="@+id/editTextTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Název poznámky"
+            android:hint="@string/hint_title"
             android:inputType="textCapSentences"
             android:layout_marginBottom="12dp" />
 
@@ -27,7 +27,7 @@
             android:layout_width="match_parent"
             android:layout_height="200dp"
             android:gravity="top"
-            android:hint="Obsah poznámky"
+            android:hint="@string/hint_content"
             android:inputType="textMultiLine"
             android:layout_marginBottom="20dp" />
 
@@ -36,7 +36,7 @@
             android:id="@+id/labelCategory"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Kategorie"
+            android:text="@string/label_category"
             android:textStyle="bold"
             android:layout_marginBottom="6dp" />
 
@@ -52,7 +52,7 @@
             android:id="@+id/editTextTag"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Štítek (např. důležité)"
+            android:hint="@string/hint_tag"
             android:inputType="text"
             android:layout_marginBottom="20dp" />
 
@@ -61,7 +61,7 @@
             android:id="@+id/textCreatedAtInfo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Vytvořeno: ---"
+            tools:text="Vytvořeno: 29.11.2026 22:40"
             android:textColor="@android:color/darker_gray"
             android:layout_marginBottom="20dp" />
 
@@ -70,6 +70,6 @@
             android:id="@+id/btnSaveNote"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Uložit poznámku" />
+            android:text="@string/save_note" />
     </LinearLayout>
 </ScrollView>

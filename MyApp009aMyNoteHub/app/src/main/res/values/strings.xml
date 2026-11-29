@@ -1,3 +1,38 @@
 <resources>
-    <string name="app_name">MyApp009aMyNoteHub</string>
+    <string name="app_name" translatable="false">MyApp009aMyNoteHub</string>
+
+    <!-- Hlavní obrazovka -->
+    <string name="title_my_notes">My notes</string>
+    <string name="hint_search">Search notes…</string>
+    <string name="add_note">Add note</string>
+    <string name="filter_all_categories">All categories</string>
+    <string name="filter_all_tags">All tags</string>
+    <string name="delete_confirm">Do you really want to delete this note?</string>
+    <string name="yes">YES</string>
+    <string name="no">NO</string>
+
+    <!-- Položka seznamu -->
+    <string name="edit_note">Edit note</string>
+    <string name="delete_note">Delete note</string>
+
+    <!-- Přidání / editace poznámky -->
+    <string name="hint_title">Note title</string>
+    <string name="hint_content">Note content</string>
+    <string name="hint_edit_title">Edit title</string>
+    <string name="hint_edit_content">Edit content</string>
+    <string name="label_category">Category</string>
+    <string name="hint_tag">Tag (e.g. important)</string>
+    <string name="created_at">Created: %1$s</string>
+    <string name="save_note">Save note</string>
+    <string name="save_changes">Save changes</string>
+    <string name="fill_title_content">Fill in the title and content</string>
+    <string name="note_id" translatable="false">ID: %1$d</string>
+
+    <!-- Popisky kategorií – stejné pořadí jako NOTE_CATEGORIES v Note.kt -->
+    <string-array name="note_categories">
+        <item>General</item>
+        <item>School</item>
+        <item>Work</item>
+        <item>Personal</item>
+    </string-array>
 </resources>

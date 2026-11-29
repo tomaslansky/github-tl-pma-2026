@@ -46,10 +46,14 @@ class EditNoteActivity : AppCompatActivity() {
         noteId = intent.getIntExtra("note_id", -1)
 
         // 15.2: Zobrazení ID poznámky
-        binding.tvNoteId.text = "ID: $noteId"
+        binding.tvNoteId.text = getString(R.string.note_id, noteId)
 
-        // Kategorie (Spinner) – stejný seznam jako při přidání
-        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, NOTE_CATEGORIES)
+        // Kategorie (Spinner) – stejný seznam jako při přidání (přeložené popisky)
+        val adapter = ArrayAdapter(
+            this,
+            android.R.layout.simple_spinner_item,
+            resources.getStringArray(R.array.note_categories)
+        )
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         binding.spinnerEditCategory.adapter = adapter
 
@@ -74,7 +78,7 @@ class EditNoteActivity : AppCompatActivity() {
             val note = originalNote ?: return@setOnClickListener
             val updatedTitle = binding.etEditTitle.text.toString()
             val updatedContent = binding.etEditContent.text.toString()
-            val updatedCategory = binding.spinnerEditCategory.selectedItem.toString()
+            val updatedCategory = NOTE_CATEGORIES[binding.spinnerEditCategory.selectedItemPosition]
             val updatedTag = binding.etEditTag.text.toString().trim()
 
             // copy() zachová ostatní atributy (hlavně createdAt), změní jen to, co upravujeme

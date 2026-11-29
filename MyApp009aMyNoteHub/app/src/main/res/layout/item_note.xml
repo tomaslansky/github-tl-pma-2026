@@ -3,6 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:orientation="horizontal"
     android:padding="12dp"
     android:background="@android:color/white"
@@ -21,7 +22,7 @@
             android:id="@+id/tvNoteTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Název poznámky"
+            tools:text="Název poznámky"
             android:textSize="18sp"
             android:textStyle="bold"
             android:layout_marginBottom="4dp"/>
@@ -30,7 +31,7 @@
             android:id="@+id/tvNoteContent"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Ukázkový obsah..."
+            tools:text="Ukázkový obsah..."
             android:textSize="14sp"/>
 
         <!-- Kategorie a datum vytvoření -->
@@ -38,7 +39,7 @@
             android:id="@+id/tvNoteCategory"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="General · 19.11.2026 11:30"
+            tools:text="Obecné · #škola · 19.11.2026 11:30"
             android:textSize="12sp"
             android:textColor="@android:color/darker_gray"
             android:layout_marginTop="6dp"/>
@@ -51,7 +52,7 @@
         android:layout_height="32dp"
         android:padding="6dp"
         android:src="@drawable/outline_edit_24"
-        android:contentDescription="Upravit poznámku"
+        android:contentDescription="@string/edit_note"
         android:layout_marginEnd="12dp"/>
 
     <!-- DELETE icon -->
@@ -62,6 +63,6 @@
         android:padding="6dp"
         android:src="@drawable/baseline_delete_24"
         app:tint="#F44336"
-        android:contentDescription="Smazat poznámku" />
+        android:contentDescription="@string/delete_note" />
 
 </LinearLayout>

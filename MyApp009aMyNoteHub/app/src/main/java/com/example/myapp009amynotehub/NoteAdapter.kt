@@ -3,6 +3,7 @@ package com.example.myapp009amynotehub
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.example.myapp009amynotehub.data.NOTE_CATEGORIES
 import com.example.myapp009amynotehub.data.Note
 import com.example.myapp009amynotehub.data.formatDate
 import com.example.myapp009amynotehub.databinding.ItemNoteBinding
@@ -36,7 +37,12 @@ class NoteAdapter(
         holder.binding.tvNoteContent.text = currentNote.content
 
         // Kategorie + štítek + datum (poznámky z doby před migrací mají createdAt = 0 → datum neznáme)
-        val info = mutableListOf(currentNote.category)
+        // kategorie se zobrazí přeloženě (v DB je uložená hodnota z NOTE_CATEGORIES)
+        val categoryLabels = holder.itemView.resources.getStringArray(R.array.note_categories)
+        val categoryLabel = categoryLabels.getOrElse(NOTE_CATEGORIES.indexOf(currentNote.category)) {
+            currentNote.category
+        }
+        val info = mutableListOf(categoryLabel)
         if (currentNote.tag.isNotEmpty()) info.add("#${currentNote.tag}")
         if (currentNote.createdAt > 0) info.add(formatDate(currentNote.createdAt))
         holder.binding.tvNoteCategory.text = info.joinToString(" · ")
