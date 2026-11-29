@@ -47,6 +47,15 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="20dp" />
 
+        <!-- Štítek (tag) -->
+        <EditText
+            android:id="@+id/editTextTag"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Štítek (např. důležité)"
+            android:inputType="text"
+            android:layout_marginBottom="20dp" />
+
         <!-- Datum vytvoření - pouze info -->
         <TextView
             android:id="@+id/textCreatedAtInfo"

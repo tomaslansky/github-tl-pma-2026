@@ -35,10 +35,11 @@ class NoteAdapter(
         holder.binding.tvNoteTitle.text = currentNote.title
         holder.binding.tvNoteContent.text = currentNote.content
 
-        // Kategorie + datum (poznámky z doby před migrací mají createdAt = 0 → datum neznáme)
-        holder.binding.tvNoteCategory.text =
-            if (currentNote.createdAt > 0) "${currentNote.category} · ${formatDate(currentNote.createdAt)}"
-            else currentNote.category
+        // Kategorie + štítek + datum (poznámky z doby před migrací mají createdAt = 0 → datum neznáme)
+        val info = mutableListOf(currentNote.category)
+        if (currentNote.tag.isNotEmpty()) info.add("#${currentNote.tag}")
+        if (currentNote.createdAt > 0) info.add(formatDate(currentNote.createdAt))
+        holder.binding.tvNoteCategory.text = info.joinToString(" · ")
 
         // DOPLNĚNO: Kliknutí na EDIT ikonu
         holder.binding.ivEdit.setOnClickListener {

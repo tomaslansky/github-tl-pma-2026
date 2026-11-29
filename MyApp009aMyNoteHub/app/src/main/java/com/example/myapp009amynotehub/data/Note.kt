@@ -23,5 +23,8 @@ data class Note(
     val createdAt: Long = System.currentTimeMillis(),
 
     // nový atribut 2 — kategorie
-    val category: String = "General"
+    val category: String = "General",
+
+    // nový atribut 3 — štítek (tag), prázdný = bez štítku
+    val tag: String = ""
 )

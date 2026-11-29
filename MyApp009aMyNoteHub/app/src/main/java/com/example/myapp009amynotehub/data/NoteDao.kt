@@ -18,15 +18,21 @@ interface NoteDao {
     @Query("SELECT * FROM note_table ORDER BY id DESC")
     fun getAllNotes(): Flow<List<Note>>
 
-    // SEARCH - Vyhledává v titulku nebo obsahu poznámky
+    // SEARCH + FILTR - hledá v titulku nebo obsahu a zároveň filtruje podle kategorie a štítku
+    // (prázdná kategorie / štítek = bez filtru)
     @Query("""
         SELECT *
         FROM note_table
-        WHERE title LIKE '%' || :search || '%'
-           OR content LIKE '%' || :search || '%'
+        WHERE (title LIKE '%' || :search || '%' OR content LIKE '%' || :search || '%')
+          AND (:category = '' OR category = :category)
+          AND (:tag = '' OR tag = :tag)
         ORDER BY id DESC
     """)
-    fun searchNotes(search: String): Flow<List<Note>>
+    fun filterNotes(search: String, category: String, tag: String): Flow<List<Note>>
+
+    // Všechny použité štítky (bez duplicit) – pro Spinner s filtrem
+    @Query("SELECT DISTINCT tag FROM note_table WHERE tag != '' ORDER BY tag")
+    fun getAllTags(): Flow<List<String>>
 
     // UPDATE - Aktualizuje existující poznámku
     @Update

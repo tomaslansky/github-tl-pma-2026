@@ -39,6 +39,18 @@ object NoteHubDatabaseInstance {
     }
 
     /**
+     * MIGRACE z verze 2 na 3:
+     * Přidáme sloupec tag (String) – štítek poznámky, výchozí je prázdný.
+     */
+    private val MIGRATION_2_3 = object : Migration(2, 3) {
+        override suspend fun migrate(connection: SQLiteConnection) {
+            connection.execSQL(
+                "ALTER TABLE note_table ADD COLUMN tag TEXT NOT NULL DEFAULT ''"
+            )
+        }
+    }
+
+    /**
      * Vrátí instanci databáze. Pokud ještě neexistuje, vytvoří ji.
      */
     fun getDatabase(context: Context): NoteHubDatabase {
@@ -50,7 +62,7 @@ object NoteHubDatabaseInstance {
             )
 
                 //.setDriver(AndroidSQLiteDriver()) // NOVINKA V ROOM 3: Nastavení ovladače pro Android
-                .addMigrations(MIGRATION_1_2)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                 .build()
             INSTANCE = instance
             instance

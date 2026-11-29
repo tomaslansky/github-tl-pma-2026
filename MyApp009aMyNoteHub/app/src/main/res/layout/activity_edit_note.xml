@@ -55,6 +55,15 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content" />
 
+        <!-- Štítek (tag) -->
+        <EditText
+            android:id="@+id/etEditTag"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Štítek (např. důležité)"
+            android:inputType="text"
+            android:layout_marginTop="20dp" />
+
         <Button
             android:id="@+id/btnSaveChanges"
             android:layout_width="match_parent"

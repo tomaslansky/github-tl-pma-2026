@@ -60,6 +60,7 @@ class AddNoteActivity : AppCompatActivity() {
             val title = binding.editTextTitle.text.toString()
             val content = binding.editTextContent.text.toString()
             val category = binding.spinnerCategory.selectedItem.toString()
+            val tag = binding.editTextTag.text.toString().trim()
 
             if (title.isEmpty() || content.isEmpty()) {
                 Toast.makeText(this, "Vyplň název i obsah", Toast.LENGTH_SHORT).show()
@@ -70,6 +71,7 @@ class AddNoteActivity : AppCompatActivity() {
                 title = title,
                 content = content,
                 category = category,
+                tag = tag,
                 createdAt = now
             )
 

@@ -64,6 +64,7 @@ class EditNoteActivity : AppCompatActivity() {
                     binding.spinnerEditCategory.setSelection(
                         NOTE_CATEGORIES.indexOf(note.category).coerceAtLeast(0)
                     )
+                    binding.etEditTag.setText(note.tag)
                 }
             }
         }
@@ -74,12 +75,14 @@ class EditNoteActivity : AppCompatActivity() {
             val updatedTitle = binding.etEditTitle.text.toString()
             val updatedContent = binding.etEditContent.text.toString()
             val updatedCategory = binding.spinnerEditCategory.selectedItem.toString()
+            val updatedTag = binding.etEditTag.text.toString().trim()
 
             // copy() zachová ostatní atributy (hlavně createdAt), změní jen to, co upravujeme
             val updatedNote = note.copy(
                 title = updatedTitle,
                 content = updatedContent,
-                category = updatedCategory
+                category = updatedCategory,
+                tag = updatedTag
             )
 
             lifecycleScope.launch(Dispatchers.IO) {

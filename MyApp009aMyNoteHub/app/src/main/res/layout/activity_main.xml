@@ -30,13 +30,32 @@
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginTop="8dp" />
 
-    <!-- RecyclerView pod SearchView -->
+    <!-- Filtr podle kategorie (vlevo) a štítku (vpravo) -->
+    <Spinner
+        android:id="@+id/spinnerFilterCategory"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        app:layout_constraintTop_toBottomOf="@id/searchViewNotes"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/spinnerFilterTag" />
+
+    <Spinner
+        android:id="@+id/spinnerFilterTag"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        app:layout_constraintTop_toBottomOf="@id/searchViewNotes"
+        app:layout_constraintStart_toEndOf="@id/spinnerFilterCategory"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- RecyclerView pod filtry -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerViewNotes"
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:scrollbars="vertical"
-        app:layout_constraintTop_toBottomOf="@id/searchViewNotes"
+        app:layout_constraintTop_toBottomOf="@id/spinnerFilterCategory"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
