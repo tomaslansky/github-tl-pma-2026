@@ -13,6 +13,7 @@ Repozitář k předmětu **Programování mobilních aplikací** (TUL, 2026/2027
 | [`MyApp007bFragmentsExample1/`](MyApp007bFragmentsExample1) | **Katalog nožů CS2** – jedna aktivita, tři fragmenty (seznam, detail, info), předání dat přes `Bundle` ([úkol 007](https://github.com/zizanek/github-tz-pma-2026/issues/7)) |
 | [`MyApp008aSharedPref/`](MyApp008aSharedPref) | **Hráčský profil** – ukládání přes SharedPreferences, blokující `Thread.sleep` a Toast ([úkol 008](https://github.com/zizanek/github-tz-pma-2026/issues/8)) |
 | [`MyApp008bDataStore/`](MyApp008bDataStore) | **Hráčský profil** – ukládání přes DataStore v coroutine, `delay` a Snackbar ([úkol 008](https://github.com/zizanek/github-tz-pma-2026/issues/8)) |
+| [`MyApp009aMyNoteHub/`](MyApp009aMyNoteHub) | **MyNoteHub** – poznámkovník s Room databází: CRUD, kategorie, štítky, vyhledávání a filtr, EN/CS ([úkol 009](https://github.com/zizanek/github-tz-pma-2026/issues/9)) |
 
 ---
 
@@ -210,3 +211,27 @@ ve verzi B počítadlo jde nahoru hned, i když se ukládá.
 | A – SharedPreferences (3 kliky, počítadlo stojí) | B – DataStore (5 kliků během ukládání) |
 |:---:|:---:|
 | <img src="MyApp008aSharedPref/screenshots/zaseknuti.png" width="240" alt="Zaseknutá aplikace"> | <img src="MyApp008bDataStore/screenshots/ukladani.png" width="240" alt="Počítadlo běží během ukládání"> |
+
+---
+
+## Úkol 009 – Aplikace využívající Room DB
+
+Postup a commity: issue [#9](https://github.com/tomaslansky/github-tl-pma-2026/issues/9).
+
+Poznámkovník **MyNoteHub** podle wiki 009a–009i. Poznámky se ukládají do databáze přes **Room 3**
+(`Note` = entita, `NoteDao` = dotazy, `NoteHubDatabase` + `NoteHubDatabaseInstance` = singleton databáze).
+
+- **CRUD** – přidání (`AddNoteActivity`), seznam v `RecyclerView` (`MainActivity` + `NoteAdapter`),
+  editace (`EditNoteActivity`, nahoře ID poznámky) a smazání s potvrzovacím dialogem.
+- **Migrace 1 → 2** – nové sloupce `createdAt` (datum vytvoření) a `category` (kategorie ze Spinneru).
+  V Room 3 dostane migrace `SQLiteConnection` místo `SupportSQLiteDatabase` z wiki.
+- **Migrace 2 → 3** – nový sloupec `tag` (štítek), zadává se textovým polem při přidání i editaci.
+- **Vyhledávání a filtr** – `SearchView` hledá v názvu a obsahu, pod ním dva Spinnery filtrují podle
+  kategorie a štítku. Všechno řeší jeden dotaz `filterNotes(search, category, tag)` v DAO,
+  seznam štítků ve filtru se plní z databáze (`SELECT DISTINCT tag`).
+- **Dvě jazykové verze** – výchozí angličtina (`values/strings.xml`) a čeština (`values-cs/strings.xml`).
+  Kategorie se do databáze ukládají pořád stejně, přeložený je jen popisek (pole `note_categories`).
+
+| Seznam s filtrem podle štítku | Přidání poznámky | Anglická verze |
+|:---:|:---:|:---:|
+| <img src="MyApp009aMyNoteHub/screenshots/seznam.png" width="240" alt="Seznam poznámek s filtrem"> | <img src="MyApp009aMyNoteHub/screenshots/pridani.png" width="240" alt="Přidání poznámky se štítkem"> | <img src="MyApp009aMyNoteHub/screenshots/seznam_en.png" width="240" alt="Seznam v angličtině"> |
